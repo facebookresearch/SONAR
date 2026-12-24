@@ -1,3 +1,7 @@
+# Copyright (c) Meta Platforms, Inc. and affiliates.
+# This source code is licensed under the MIT license found in the
+# CODE_LICENSE.md file in the root directory of this source tree.
+
 import logging
 from dataclasses import dataclass
 from typing import Any, Dict, List
