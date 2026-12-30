@@ -93,10 +93,10 @@ reconstructed = vec2text_model.predict(embeddings, target_lang="eng_Latn", max_s
 print(reconstructed)
 # ['My name is SONAR.', 'I can embed the sentences into vector space.']
 ```
-By default, text generation in SONAR is based on beam search ([BeamSearchSeq2SeqGenerator](https://github.com/facebookresearch/fairseq2/blob/v0.4.5/src/fairseq2/generation/_beam_search/_generator.py#L45) from fairseq2) with the default setting of  `beam_size=5`. If one passes a `sampler` argument, we will use a [SamplingSeq2SeqGenerator](https://github.com/facebookresearch/fairseq2/blob/v0.4.5/src/fairseq2/generation/_sampling/_generator.py#L200) instead. All additional arguments are passed to the generator constructor. For example:
+By default, text generation in SONAR is based on beam search ([BeamSearchSeq2SeqGenerator](https://github.com/facebookresearch/fairseq2/blob/v0.5.2/src/fairseq2/generation/beam_search/generator.py#L212) from fairseq2) with the default setting of  `beam_size=5`. If one passes a `sampler` argument, we will use a [SamplingSeq2SeqGenerator](https://github.com/facebookresearch/fairseq2/blob/v0.5.2/src/fairseq2/generation/sampling/generator.py#L209) instead. All additional arguments are passed to the generator constructor. For example:
 
 ```python
-from fairseq2.generation import TopPSampler, TopKSampler
+from fairseq2.generation.sampling import TopPSampler, TopKSampler
 embeddings = t2vec_model.predict(["Bonjour le monde!"] * 10, source_lang="fra_Latn")
 vec2text_model.predict(embeddings, target_lang="eng_Latn", sampler=TopPSampler(0.99), max_seq_len=128)
 # ['Hello, the world!',
